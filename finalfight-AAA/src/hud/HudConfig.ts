@@ -75,6 +75,61 @@ export const HUD_FONT_SIZE_LARGE  = '12px';
 // ── Combo ────────────────────────────────────────────────────────────────────
 export const HUD_COMBO_MIN_COUNT = 2;
 
+// ── Combo visual tiers ───────────────────────────────────────────────────────
+/**
+ * Combo count at or above which the counter enters the **mid** tier (vivid warm
+ * colour, larger font, subtle glow). Counts from HUD_COMBO_MIN_COUNT up to this
+ * value minus one remain in the **low** tier. Designer-tunable.
+ */
+export const HUD_COMBO_TIER_MID_COUNT  = 10;
+/**
+ * Combo count at or above which the counter enters the **high** tier (neon
+ * colour, maximum font, strong pulsing glow). Designer-tunable; default 20.
+ */
+export const HUD_COMBO_TIER_HIGH_COUNT = 20;
+
+/**
+ * Per-tier font sizes in pixels. Low is slightly above the default resting
+ * size, mid is larger, high is the maximum. Designer-tunable.
+ */
+export const HUD_COMBO_FONT_SIZE_LOW  = 12;
+export const HUD_COMBO_FONT_SIZE_MID  = 16;
+export const HUD_COMBO_FONT_SIZE_HIGH = 22;
+
+/**
+ * Per-tier fill colours (Phaser hex format 0xRRGGBB). Low is a neutral light
+ * yellow, mid a vivid orange, high an electric neon cyan. Designer-tunable.
+ */
+export const HUD_COMBO_COLOUR_LOW  = 0xffffcc;
+export const HUD_COMBO_COLOUR_MID  = 0xff8800;
+export const HUD_COMBO_COLOUR_HIGH = 0x00ffe1;
+
+/**
+ * Per-tier glow (text drop shadow) parameters. The low tier has no glow; mid
+ * carries a subtle glow, high a strong one. Shadow colour defaults to the tier
+ * fill colour; blur is the glow strength; the stroke flag thickens the glow at
+ * the high tier. Designer-tunable.
+ */
+export const HUD_COMBO_GLOW_COLOUR_MID  = HUD_COMBO_COLOUR_MID;
+export const HUD_COMBO_GLOW_COLOUR_HIGH = HUD_COMBO_COLOUR_HIGH;
+export const HUD_COMBO_GLOW_BLUR_MID    = 4;
+export const HUD_COMBO_GLOW_BLUR_HIGH   = 8;
+export const HUD_COMBO_GLOW_STROKE_MID  = false;
+export const HUD_COMBO_GLOW_STROKE_HIGH = true;
+
+/**
+ * High-tier pulse: a looping yoyo scale tween. Duration is one half-cycle in
+ * milliseconds; scale is the peak multiplier. Designer-tunable.
+ */
+export const HUD_COMBO_PULSE_DURATION_MS = 300;
+export const HUD_COMBO_PULSE_SCALE       = 1.15;
+
+/**
+ * Duration in milliseconds of the tweened font-size/colour transition played
+ * when the counter changes tier (and on reset to defaults). Designer-tunable.
+ */
+export const HUD_COMBO_TRANSITION_MS = 200;
+
 // ── Continues / Leaderboard ──────────────────────────────────────────────────
 export const HUD_MAX_CONTINUES               = 3;
 export const HUD_LEADERBOARD_MAX_ENTRIES     = 10;
