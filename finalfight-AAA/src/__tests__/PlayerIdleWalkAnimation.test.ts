@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { GameConfig } from '../config/GameConfig';
 import { PlayerState } from '../player/PlayerState';
+import { ASSET_KEY_PLAYER_WALK } from '../assets/AssetKeys';
 
 const mocks = vi.hoisted(() => {
   const spriteMock = {
@@ -102,6 +103,44 @@ describe('PlayerIdleWalkAnimation', () => {
     internals._processInput({ ...NO_INPUT });
 
     expect(internals._stateMachine.current).toBe(PlayerState.Idle);
+  });
+
+  it('pressing a directional key from Idle transitions to Walk and plays the walk animation looping', () => {
+    const internals = controller as unknown as ControllerInternals;
+    expect(internals._stateMachine.current).toBe(PlayerState.Idle);
+    mocks.spriteMock.play.mockClear();
+
+    internals._processInput({ ...NO_INPUT, right: true });
+
+    expect(internals._stateMachine.current).toBe(PlayerState.Walk);
+    // Entering Walk plays the walk animation with the ignore-if-playing flag.
+    expect(mocks.spriteMock.play).toHaveBeenCalledWith(ASSET_KEY_PLAYER_WALK, true);
+  });
+
+  it('Walk animation loops continuously while a directional key remains held (no per-tick re-trigger)', () => {
+    const internals = controller as unknown as ControllerInternals;
+    internals._stateMachine.current = PlayerState.Walk;
+    mocks.spriteMock.play.mockClear();
+
+    // Hold right across multiple ticks.
+    for (let i = 0; i < 5; i++) {
+      internals._processInput({ ...NO_INPUT, right: true });
+      internals._applyMovement({ ...NO_INPUT, right: true });
+    }
+
+    // State remains Walk and play() is not re-issued (animation loops uninterrupted).
+    expect(internals._stateMachine.current).toBe(PlayerState.Walk);
+    expect(mocks.spriteMock.play).not.toHaveBeenCalled();
+  });
+
+  it('releasing one directional key while another is held stays in Walk', () => {
+    const internals = controller as unknown as ControllerInternals;
+    internals._stateMachine.current = PlayerState.Walk;
+
+    // Was holding right+up, releases right but keeps up.
+    internals._processInput({ ...NO_INPUT, up: true });
+
+    expect(internals._stateMachine.current).toBe(PlayerState.Walk);
   });
 
   it('Idle animation loops continuously when state is Idle (no interruption across multiple ticks)', () => {

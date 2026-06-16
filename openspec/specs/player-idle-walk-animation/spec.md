@@ -1,4 +1,4 @@
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Idle animation loops continuously when no directional input is held and no attack is active
 The system SHALL play the Idle animation (`ASSET_KEY_PLAYER_IDLE`) on a continuous loop whenever the player state is `Idle`. The animation MUST NOT stop, reset, or flicker as long as the state remains `Idle`.
